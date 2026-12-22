@@ -7,6 +7,7 @@ Standard library only, deterministic output. World axes: x runs right, y runs
 away from the viewer, z runs up. The visible faces are always the front (-y),
 the left side (-x) and the top (+z), so one light works for every picture.
 """
+import base64
 import math
 from pathlib import Path
 
@@ -206,41 +207,22 @@ def floor_web(s, cx, cy, z, radius, spokes=16, rings=7):
     return out
 
 
-def spider(cx, cy, k, drop):
-    """The circuit spider from gifs/XBanner.png, rebuilt in 3D. drop = strand length."""
-    s = Scene(16, 20, k, cx, cy)
-    out = [f'<path d="M{n(cx)} {n(cy - drop)}V{n(cy - 3 * k)}" stroke="#86EFAC" stroke-width="2"/>']
-    # Hip, knee, ankle, foot for each right-hand leg; mirrored for the left.
-    legs = [((1.6, 0, 1.6), (4.6, -1.2, 4.9), (6.6, -1.6, 4.0), (7.3, -1.8, 6.9)),
-            ((2.0, 0, .5), (5.4, -1.4, 2.4), (8.0, -1.8, .8), (9.4, -2, 2.3)),
-            ((2.0, 0, -.8), (5.3, -1.4, -.4), (7.6, -1.8, -2.8), (9.2, -2, -2.2)),
-            ((1.5, 0, -2.0), (4.4, -1.2, -2.8), (5.7, -1.6, -5.6), (5.1, -1.8, -7.6))]
-    dark, lit, nodes = [], [], []
-    for leg in legs:
-        for m in (-1, 1):
-            pts = [(m * x, y, z) for x, y, z in leg]
-            dark.append(s.path(pts, False))
-            lit.append(s.path(pts, False))
-            nodes.append(s.pt(*pts[-1]))
-            nodes.append(s.pt(*pts[1]))
-    j = 'fill="none" stroke-linecap="round" stroke-linejoin="round"'
-    out.append(f'<path d="{"".join(dark)}" {j} stroke="#04100A" stroke-width="{n(k * 1.05)}"/>')
-    out.append(f'<path d="{"".join(dark)}" {j} stroke="#15803D" stroke-width="{n(k * .72)}"/>')
-    out.append(f'<path d="{"".join(lit)}" {j} stroke="#4ADE80" stroke-width="{n(k * .24)}" '
-               f'transform="translate({n(-k * .1)} {n(-k * .14)})"/>')
-    for i, (x, y) in enumerate(nodes):
-        r = k * (.62 if i % 2 == 0 else .42)
-        out.append(f'<circle cx="{n(x)}" cy="{n(y)}" r="{n(r)}" fill="#0A1E14" stroke="#A3E635" stroke-width="{n(k * .24)}"/>')
-    lo, hi = (8, 38, 22), (74, 222, 128)
-    out.append(s.ball((0, 0, .7), (2.9, 2.6, 3.3), lo, hi, 10, 18))
-    out.append(s.ball((0, -.8, -3.3), (1.7, 1.6, 1.5), lo, (163, 230, 53), 7, 12))
-    for m in (-1, 1):
-        x, y = s.pt(m * .62, -2.2, -3.4)
-        out.append(f'<circle cx="{n(x)}" cy="{n(y)}" r="{n(k * .34)}" fill="#F0FDF4"/>')
-    p = Scene(16, 20, k * .46, *s.pt(0, -2.75, .6))
-    p.text("P", -2.5, 0, -3.5, .8, MINT)
-    out.append(p.flush())
-    return f'<g class="bob">{"".join(out)}</g>'
+def logo_plaque(x, y, size, depth=12):
+    """The Spidey Labs logo, unaltered, on a 3D plaque hanging from a web strand.
+
+    The PNG is embedded because an SVG shown as an image cannot load other files.
+    """
+    logo = base64.b64encode((OUT / "spidey-labs-logo.png").read_bytes()).decode("ascii")
+    top, _, side = GREEN
+    right, bottom, pad = x + size, y + size, size * .03
+    strand = x + (size - depth) / 2
+    return (f'<g class="bob"><path d="M{n(strand)} -20V{n(y - depth / 2)}" stroke="#86EFAC" stroke-width="2"/>'
+            f'<g stroke="{EDGE}" stroke-width=".8" stroke-linejoin="round">'
+            f'<path d="M{x} {y}V{bottom}l-{depth} -{depth}V{y - depth}z" fill="{side}"/>'
+            f'<path d="M{x} {y}H{right}l-{depth} -{depth}H{x - depth}z" fill="{top}"/>'
+            f'<path d="M{x} {y}H{right}V{bottom}H{x}z" fill="{MINT[0]}"/></g>'
+            f'<image x="{n(x + pad)}" y="{n(y + pad)}" width="{n(size - 2 * pad)}" height="{n(size - 2 * pad)}" '
+            f'href="data:image/png;base64,{logo}"/></g>')
 
 
 def backdrop(w, h, gx, gy):
@@ -267,7 +249,7 @@ def hero():
     s.text("PETER", 0, 0, 0, 2.4, GREEN)
     s.text("KIBET", text_width("PETER ") + 1, 0, 0, 2.4, LIME)
     body.append(s.flush())
-    body.append(spider(1062, 206, 13, 280))
+    body.append(logo_plaque(976, 110, 200))
     body.append(flat_text("@SPIDEY-ACER", 60, 48, 6, "#86EFAC"))
     body.append(flat_text(ROLE1, 60, 424, 6, "#F8FAFC"))
     body.append(flat_text(ROLE2, 60, 486, 6, "#A3E635"))

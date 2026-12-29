@@ -46,6 +46,7 @@ FONT = {
     "&": "01100 10010 10100 01000 10101 10010 01101",
     "-": "000 000 000 111 000 000 000",
     ",": "00 00 00 00 00 01 10",
+    ".": "0 0 0 0 0 0 1",
     "\u00b7": "0 0 0 1 0 0 0",
     " ": "000 000 000 000 000 000 000",
 }
@@ -477,16 +478,16 @@ def solar():
 
 def link(name, text, mat):
     """An entry link: raised lettering on a slab, lit and turned like the banner."""
-    s = Scene(17, 28, 5.5, 16, 104)
-    s.box(0, -2.4, -1.6, 74, 7.4, 1.6, SLAB)
+    s = Scene(17, 28, 5.5, 15, 88)
+    s.box(0, -2.4, -1.6, 50, 7.4, 1.6, SLAB)
     body = s.flush()
-    s.text(text, (74 - text_width(text)) / 2, 0, 0, 2.4, mat)
-    svg(f"link-{name}.svg", 420, 124, text.title(), body + s.flush())
+    s.text(text, (50 - text_width(text)) / 2, 0, 0, 2.4, mat)
+    svg(f"link-{name}.svg", 290, 106, text.title(), body + s.flush())
 
 
 def links():
-    for i, (name, text) in enumerate((("spideylabs", "SPIDEY LABS"), ("website", "WEBSITE"), ("linkedin", "LINKEDIN"),
-                                      ("x", "X @SPIDEYINC"), ("medium", "MEDIUM"), ("email", "EMAIL"))):
+    for i, (name, text) in enumerate((("spideylabs", "LABS"), ("website", "WEBSITE"), ("linkedin", "LINKEDIN"),
+                                      ("x", "X.COM"), ("medium", "MEDIUM"), ("email", "EMAIL"))):
         link(name, text, LIME if i % 2 else GREEN)
 
 

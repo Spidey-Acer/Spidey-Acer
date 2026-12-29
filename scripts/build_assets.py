@@ -39,6 +39,8 @@ FONT = {
     "S": "01111 10000 10000 01110 00001 00001 11110",
     "T": "11111 00100 00100 00100 00100 00100 00100",
     "U": "10001 10001 10001 10001 10001 10001 01110",
+    "W": "10001 10001 10001 10101 10101 11011 10001",
+    "X": "10001 10001 01010 00100 01010 10001 10001",
     "Y": "10001 10001 01010 00100 00100 00100 00100",
     "@": "01110 10001 10111 10101 10111 10000 01110",
     "&": "01100 10010 10100 01000 10101 10010 01101",
@@ -333,6 +335,161 @@ def validator():
     svg("project-validator.svg", 240, 240, "Five 3D blocks seated around a table", s.flush())
 
 
+def spinetics():
+    s = icon()
+    s.box(0, 0, 0, 11, 11, 1.2, SLAB)
+    s.box(2.2, 2.2, 1.2, 6.6, 6.6, .7, SOIL)
+    steps = 60
+    for i in range(steps):
+        t = 2 * math.pi * 3 * i / steps
+        s.box(5 + 2.7 * math.cos(t), 5 + 2.7 * math.sin(t), 1.9 + 7.4 * i / steps, 1.1, 1.1, .6,
+              LIME if (i // 20) % 2 else GREEN)
+    body = s.flush() + s.ball((5.5, 5.5, 11.2), (1.8, 1.8, 1.8), (21, 100, 52), (236, 252, 203))
+    svg("project-spinetics.svg", 240, 240, "3D coil spring with a ball on top", body)
+
+
+def chess():
+    s = icon()
+    s.box(0, 0, 0, 11, 11, 1.2, SLAB)
+    for i in range(4):
+        for j in range(4):
+            s.box(.5 + i * 2.5, .5 + j * 2.5, 1.2, 2.5, 2.5, .5, MINT if (i + j) % 2 else SOIL)
+    body = s.flush()
+    s.box(5.5, 5.5, 1.7, 3.6, 3.6, .9, GREEN)
+    s.box(6, 6, 2.6, 2.6, 2.6, 4, GREEN)
+    s.box(5.5, 5.5, 6.6, 3.6, 3.6, .9, GREEN)
+    for x in (5.5, 7.9):
+        for y in (5.5, 7.9):
+            s.box(x, y, 7.5, 1.2, 1.2, 1.2, GREEN)
+    body += s.flush()
+    s.box(1.1, 1.1, 1.7, 2.6, 2.6, .8, LIME)
+    s.box(1.7, 1.7, 2.5, 1.4, 1.4, 1.9, LIME)
+    body += s.flush() + s.ball((2.4, 2.4, 5.3), (1.25, 1.25, 1.25), (92, 143, 18), (236, 252, 203), 7, 12)
+    svg("project-chess.svg", 240, 240, "3D rook and pawn on a chessboard", body)
+
+
+def study():
+    s = icon()
+    s.box(0, 0, 0, 11, 11, 1.2, SLAB)
+    z = 1.2
+    for x, y, w, d, mat in ((.8, .8, 9.4, 9.4, GREEN), (1.6, 1.2, 8, 8.4, LIME), (1.2, 2, 8, 7.4, GREEN)):
+        s.box(x, y, z, w, d, .5, mat)
+        s.box(x + .4, y + .4, z + .5, w - .8, d - .8, 1.3, MINT)
+        s.box(x, y, z + 1.8, w, d, .5, mat)
+        z += 2.3
+    s.box(3.4, 4.2, z, 3.6, .8, .3, MINT)
+    s.box(3.4, 6, z, 3.6, .8, .3, MINT)
+    svg("project-study.svg", 240, 240, "Stack of three 3D books", s.flush())
+
+
+def pixels(s, rows, y, z, mats, depth=1.6):
+    """Stands a pixel picture upright; raised pixels come forward."""
+    for r, row in enumerate(rows):
+        for c, ch in enumerate(row):
+            if ch != ".":
+                lift = .6 if ch == "m" else 0
+                s.box(1 + c, y - lift, z + len(rows) - 1 - r, 1, depth + lift, 1, mats[ch])
+
+
+def threat():
+    s = icon()
+    s.box(0, 0, 0, 11, 11, 1.2, SLAB)
+    s.box(.8, 3.6, 1.2, 9.4, 4, .7, SOIL)
+    rows = ["..lllll..", ".ll...ll.", ".ll...ll.", "ggggggggg", "gggmmmggg",
+            "gggmmmggg", "ggggmgggg", "ggggmgggg", "ggggggggg"]
+    pixels(s, rows, 4.8, 1.9, {"g": GREEN, "l": LIME, "m": MINT})
+    svg("data-threat.svg", 240, 240, "3D padlock", s.flush())
+
+
+def leaf():
+    s = icon()
+    s.box(0, 0, 0, 11, 11, 1.2, SLAB)
+    s.box(.8, 3.6, 1.2, 9.4, 4, .7, SOIL)
+    rows = ["....l....", "...lgg...", "..lgmgg..", ".lmgmgmg.", ".lgmmmgg.",
+            ".lmgmgmg.", "..gmmmg..", "...gmg...", "....m....", "....m...."]
+    pixels(s, rows, 4.8, 1.9, {"g": GREEN, "l": LIME, "m": MINT})
+    svg("data-leaf.svg", 240, 240, "3D leaf with a raised vein", s.flush())
+
+
+def fraud():
+    s = icon()
+    s.box(0, 0, 0, 11, 11, 1.2, SLAB)
+    s.box(.4, 3.6, 1.2, 10.2, 4, .7, SOIL)
+    rows = ["ggggggggg", "ddddddddd", "ggggggggg", "gmmgggggg", "gmmgggggg", "ggggggggg", "gmgmgmglg", "ggggggggg"]
+    pixels(s, rows, 4.8, 1.9, {"g": GREEN, "d": SLAB, "m": MINT, "l": LIME}, 1)
+    svg("data-fraud.svg", 240, 240, "3D payment card", s.flush())
+
+
+def domains():
+    s = icon()
+    s.box(0, 0, 0, 11, 11, 1.2, SLAB)
+    s.box(3, 3, 1.2, 5, 5, .8, LIME)
+    s.box(4.7, 4.7, 2, 1.6, 1.6, 1.4, LIME)
+    c, r = (5.5, 5.5, 7.4), 4.3
+    body = s.flush() + s.ball(c, (r, r, r), (15, 90, 45), (134, 239, 172), 10, 18)
+    view = (-s.sa * s.cp, -s.ca * s.cp, s.sp)
+    rings = [[(math.sin(t) * math.cos(f), math.sin(t) * math.sin(f), math.cos(t))
+              for f in (2 * math.pi * k / 72 for k in range(73))] for t in (math.pi * q for q in (.28, .5, .72))]
+    rings += [[(math.sin(t) * math.cos(f), math.sin(t) * math.sin(f), math.cos(t))
+               for t in (2 * math.pi * k / 72 for k in range(73))] for f in (math.pi * q for q in (.05, .3, .55, .8))]
+    d = ""
+    for ring in rings:
+        for a, b in zip(ring, ring[1:]):
+            if sum((a[i] + b[i]) * view[i] for i in range(3)) > 0:
+                d += s.path([tuple(c[i] + r * 1.02 * p[i] for i in range(3)) for p in (a, b)], False)
+    body += f'<path d="{d}" fill="none" stroke="#F0FDF4" stroke-width="2.2" stroke-linecap="round"/>'
+    svg("data-domains.svg", 240, 240, "3D globe on a stand", body)
+
+
+def wafer():
+    s = icon()
+    s.box(0, 0, 0, 11, 11, 1.2, SLAB)
+    bad = {(2, 7), (3, 7), (3, 6), (4, 6), (4, 5), (7, 3)}
+    for i in range(11):
+        for j in range(11):
+            if (i - 5) ** 2 + (j - 5) ** 2 <= 27:
+                hit = (i, j) in bad
+                s.box(i, j, 1.2, 1, 1, 2.6 if hit else 1, MINT if hit else (GREEN if (i + j) % 2 else LIME))
+    svg("data-wafer.svg", 240, 240, "3D wafer map with raised faulty cells", s.flush())
+
+
+def solar():
+    s = icon()
+    s.box(0, 0, 0, 11, 11, 1.2, SLAB)
+    s.box(4.7, 6, 1.2, 1.6, 1.6, 3.4, MINT)
+    body = s.flush()
+
+    def at(u, v, lift=0):
+        return .6 + 9.8 * u, 1 + 8 * v, 2.2 + 5 * v + lift
+
+    body += s.poly([at(0, 0), at(1, 0), at(1, 0, .8), at(0, 0, .8)], GREEN[1])
+    body += s.poly([at(0, 0), at(0, 1), at(0, 1, .8), at(0, 0, .8)], GREEN[2])
+    body += s.poly([at(0, 0, .8), at(1, 0, .8), at(1, 1, .8), at(0, 1, .8)], MINT[1])
+    for i in range(4):
+        for j in range(3):
+            u, v = .03 + i * .2425, .04 + j * .32
+            body += s.poly([at(u, v, .8), at(u + .215, v, .8), at(u + .215, v + .28, .8), at(u, v + .28, .8)],
+                           "#17803D" if (i + j) % 2 else "#0F5A2C")
+    body = f'<g stroke="{EDGE}" stroke-width=".8" stroke-linejoin="round">{body}</g>'
+    body += s.ball((1.6, 9.4, 11.2), (1.7, 1.7, 1.7), (92, 143, 18), (236, 252, 203))
+    svg("data-solar.svg", 240, 240, "3D solar panel under a sun", body)
+
+
+def link(name, text, mat):
+    """An entry link: raised lettering on a slab, lit and turned like the banner."""
+    s = Scene(17, 28, 5.5, 16, 104)
+    s.box(0, -2.4, -1.6, 74, 7.4, 1.6, SLAB)
+    body = s.flush()
+    s.text(text, (74 - text_width(text)) / 2, 0, 0, 2.4, mat)
+    svg(f"link-{name}.svg", 420, 124, text.title(), body + s.flush())
+
+
+def links():
+    for i, (name, text) in enumerate((("spideylabs", "SPIDEY LABS"), ("website", "WEBSITE"), ("linkedin", "LINKEDIN"),
+                                      ("x", "X @SPIDEYINC"), ("medium", "MEDIUM"), ("email", "EMAIL"))):
+        link(name, text, LIME if i % 2 else GREEN)
+
+
 def divider():
     s = Scene(45, 32, 9, 600, 27)
     d = "M20 20Q310 34 582 20M618 20Q890 34 1180 20"
@@ -347,5 +504,6 @@ def divider():
 
 
 if __name__ == "__main__":
-    for build in (hero, mkulima, verify, community, validator, divider):
+    for build in (hero, mkulima, verify, community, validator, spinetics, chess, study,
+                  threat, leaf, fraud, domains, wafer, solar, links, divider):
         build()

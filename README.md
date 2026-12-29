@@ -4,52 +4,23 @@
 </p>
 
 <p align="center">
-  <b>Founder &amp; CEO of Spidey Labs Limited</b><br/>
-  Building MkulimaOS for real Kenyan farms<br/>
-  Anthropic Claude Ambassador, Kenya 🇰🇪<br/>
-  50+ projects shipped — don't just plan it, ship it
+  <a href="https://spideylabs.tech"><img src="./assets/link-spideylabs.svg" alt="Spidey Labs" width="32%" /></a>
+  <a href="https://www.peterkibet.co.ke"><img src="./assets/link-website.svg" alt="Website: peterkibet.co.ke" width="32%" /></a>
+  <a href="https://www.linkedin.com/in/peter-kibet/"><img src="./assets/link-linkedin.svg" alt="LinkedIn" width="32%" /></a>
+  <a href="https://x.com/spideyinc"><img src="./assets/link-x.svg" alt="X: @spideyinc" width="32%" /></a>
+  <a href="https://medium.com/@peterjamesonsmontana"><img src="./assets/link-medium.svg" alt="Medium" width="32%" /></a>
+  <a href="mailto:peter@spideylabs.tech"><img src="./assets/link-email.svg" alt="Email" width="32%" /></a>
 </p>
 
-<p align="center">
-  <a href="https://spideylabs.tech"><img src="./assets/link-spideylabs.svg" alt="Spidey Labs" width="48%" /></a>
-  <a href="https://www.peterkibet.co.ke"><img src="./assets/link-website.svg" alt="Website: peterkibet.co.ke" width="48%" /></a>
-  <a href="https://www.linkedin.com/in/peter-kibet/"><img src="./assets/link-linkedin.svg" alt="LinkedIn" width="48%" /></a>
-  <a href="https://x.com/spideyinc"><img src="./assets/link-x.svg" alt="X: @spideyinc" width="48%" /></a>
-  <a href="https://medium.com/@peterjamesonsmontana"><img src="./assets/link-medium.svg" alt="Medium" width="48%" /></a>
-  <a href="mailto:peter@spideylabs.tech"><img src="./assets/link-email.svg" alt="Email" width="48%" /></a>
-</p>
+I build production software for African businesses from Nairobi, with **50+ projects shipped**. I'm also a farmer, which is why farm tech that *actually works* matters to me.
 
-<div align="center">
-
-![Profile Views](https://komarev.com/ghpvc/?username=Spidey-Acer&label=Profile%20views&color=22C55E&style=flat-square)
-[![Followers](https://img.shields.io/github/followers/Spidey-Acer?label=Follow&style=flat-square&color=22C55E&labelColor=0F2C1D&logo=github)](https://github.com/Spidey-Acer)
-
-</div>
-
-<p align="center"><img src="./assets/divider.svg" alt="" width="100%" /></p>
-
-## 👋 Who I am
-
-<img src="https://avatars.githubusercontent.com/u/87215764?v=4" alt="Peter Kibet" width="130" align="left" hspace="16" />
-
-**Peter Kibet** · Nairobi 🇰🇪
-
-I'm the **Founder & CEO of [Spidey Labs Limited](https://spideylabs.tech)** — a Kenyan software company building production AI systems for African businesses. Based in **Nairobi, Kenya**, I've shipped **50+ projects** and I care about one thing: **software that ships and stays running.**
-
-<br clear="left"/>
-
-- 🏢 **Founder & CEO** of **[Spidey Labs Limited](https://spideylabs.tech)** — a Kenyan software company.
-- 🌱 Building **[MkulimaOS](https://mkulimaos.com)** — enterprise farm-management SaaS, **live on real Kenyan farms**, going head-to-head with decade-old global agritech.
-- 🧠 **Anthropic Claude Ambassador — Kenya**, growing one of East Africa's first Claude developer communities at [**claudekenya.org**](https://claudekenya.org).
-- 🌾 A **farmer** at heart — which is exactly why farm-tech that *actually works* matters to me.
-
-> *My rule is simple: don't just plan it — **ship it.***
+Away from client work I coach **chess for kids** (Chess Totos), lead **Debugging Disciples**, a developer-faith community, and write about founding and AI on Medium.
 
 <p align="center"><img src="./assets/divider.svg" alt="" width="100%" /></p>
 
 ## 🚀 What I'm building
 
-<a href="https://mkulimaos.com"><img src="./assets/project-mkulima.svg" alt="3D farm plot with crop rows and a sprout" width="120" align="left" /></a>
+<a href="https://mkulimaos.com"><img src="./assets/project-mkulima.svg" alt="3D farm plot with crop rows and a sprout" width="170" align="left" /></a>
 
 ### [🌱 MkulimaOS](https://mkulimaos.com)
 Multi-tenant farm-management SaaS — HR, inventory, operations, and analytics for African farms. **Live in production** at [app.mkulimaos.com](https://app.mkulimaos.com).
@@ -58,59 +29,36 @@ Multi-tenant farm-management SaaS — HR, inventory, operations, and analytics f
 
 <br clear="left"/>
 
-<img src="./assets/project-verify.svg" alt="3D shield with a check mark" width="120" align="left" />
-
-### 🩺 Verify
-Free public verification of health practitioners & facilities in Kenya. Multi-connector hub across regulatory bodies (PPB, KMPDC, NCK…).
-
-`TypeScript` · `Next.js` · `Multi-source connectors`
-
-<br clear="left"/>
-
-<a href="https://claudekenya.org"><img src="./assets/project-community.svg" alt="Four linked 3D figures on hexagonal tiles" width="120" align="left" /></a>
-
-### [🇰🇪 Claude Community Kenya](https://claudekenya.org)
-Official site for East Africa's first Claude developer community. [Code](https://github.com/Spidey-Acer/Claude-Community-Kenya)
-
-`Next.js` · `TypeScript` · `Tailwind`
-
-<br clear="left"/>
-
-<a href="https://github.com/Spidey-Acer/idea-validator"><img src="./assets/project-validator.svg" alt="Five 3D blocks seated around a table" width="120" align="left" /></a>
-
-### [🤖 Panel](https://github.com/Spidey-Acer/idea-validator)
-A committee of five Claude agents — VC, CTO, customer, coach & chair — stress-tests your startup idea, streamed live to the browser.
-
-`TypeScript` · `Claude API` · `SSE`
-
-<br clear="left"/>
-
-<a href="https://www.peterkibet.co.ke/spinetics/"><img src="./assets/project-spinetics.svg" alt="3D coil spring with a ball on top" width="120" align="left" /></a>
-
-### [🌀 Spinetics](https://www.peterkibet.co.ke/spinetics/)
-Try interface animations, adjust a spring simulator and copy the CSS behind each effect. [Code](https://github.com/Spidey-Acer/spinetics)
-
-`Animation` · `CSS`
-
-<br clear="left"/>
-
-<a href="https://www.peterkibet.co.ke/chess/"><img src="./assets/project-chess.svg" alt="3D rook and pawn on a chessboard" width="120" align="left" /></a>
-
-### [♟️ Chess for Kids Kenya](https://www.peterkibet.co.ke/chess/)
-Teaches children chess on a phone, in English and Swahili, also offline. [Code](https://github.com/Spidey-Acer/chess-for-kids-kenya)
-
-`English` · `Kiswahili` · `Offline`
-
-<br clear="left"/>
-
-<a href="https://github.com/Spidey-Acer/mwakenya-study-hub"><img src="./assets/project-study.svg" alt="Stack of three 3D books" width="120" align="left" /></a>
-
-### [📚 Mwakenya Study Hub](https://github.com/Spidey-Acer/mwakenya-study-hub)
-A prototype for searching sample study materials and adding deadlines to a calendar. Changes stay in your browser.
-
-`Single page` · `Prototype`
-
-<br clear="left"/>
+<table>
+<tr>
+<td align="center" valign="top" width="33%">
+<a href="https://claudekenya.org"><img src="./assets/project-community.svg" alt="Four linked 3D figures on hexagonal tiles" width="120" /><br/><b>Claude Community Kenya</b></a><br/>
+<sub>Talks, hackathons and African developers building with AI. <a href="https://github.com/Spidey-Acer/Claude-Community-Kenya">Code</a></sub>
+</td>
+<td align="center" valign="top" width="33%">
+<img src="./assets/project-verify.svg" alt="3D shield with a check mark" width="120" /><br/><b>Verify</b><br/>
+<sub>Free public checks on health practitioners and facilities in Kenya.</sub>
+</td>
+<td align="center" valign="top" width="33%">
+<a href="https://github.com/Spidey-Acer/idea-validator"><img src="./assets/project-validator.svg" alt="Five 3D blocks seated around a table" width="120" /><br/><b>Panel</b></a><br/>
+<sub>Five Claude agents stress-test your startup idea, live.</sub>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%">
+<a href="https://www.peterkibet.co.ke/spinetics/"><img src="./assets/project-spinetics.svg" alt="3D coil spring with a ball on top" width="120" /><br/><b>Spinetics</b></a><br/>
+<sub>Try interface animations, tune a spring and copy the CSS. <a href="https://github.com/Spidey-Acer/spinetics">Code</a></sub>
+</td>
+<td align="center" valign="top" width="33%">
+<a href="https://www.peterkibet.co.ke/chess/"><img src="./assets/project-chess.svg" alt="3D rook and pawn on a chessboard" width="120" /><br/><b>Chess for Kids Kenya</b></a><br/>
+<sub>Learn chess on a phone, in English and Swahili, even offline. <a href="https://github.com/Spidey-Acer/chess-for-kids-kenya">Code</a></sub>
+</td>
+<td align="center" valign="top" width="33%">
+<a href="https://github.com/Spidey-Acer/mwakenya-study-hub"><img src="./assets/project-study.svg" alt="Stack of three 3D books" width="120" /><br/><b>Mwakenya Study Hub</b></a><br/>
+<sub>A prototype for searching sample study materials and adding deadlines.</sub>
+</td>
+</tr>
+</table>
 
 ## 🔬 Data and security studies
 
@@ -179,8 +127,6 @@ Each one is a notebook with its outputs saved, and says what it cannot show.
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Spidey-Acer&theme=github_dark" alt="Top languages by repository" />
 </p>
 
-<p align="center"><a href="https://github.com/Spidey-Acer">→ See live contribution activity on GitHub</a></p>
-
 <details>
 <summary><b>Streak and contributions</b></summary>
 
@@ -195,14 +141,7 @@ Each one is a notebook with its outputs saved, and says what it cannot show.
 
 </details>
 
-<p align="center"><img src="./assets/divider.svg" alt="" width="100%" /></p>
-
-## 🧠 Beyond the code
-
-- 🎤 I run **Claude Community Kenya** — talks, hackathons, and getting African developers building with AI.
-- ♟️ I coach **chess for kids** (Chess Totos) and lead **Debugging Disciples**, a developer-faith community.
-- ✍️ I write about founding, shipping, and AI on [**Medium**](https://medium.com/@peterjamesonsmontana) and [**peterkibet.co.ke**](https://www.peterkibet.co.ke).
-- 🌍 I care about **African-built software solving African problems** — starting with agriculture and healthcare.
+<p align="center"><img src="https://komarev.com/ghpvc/?username=Spidey-Acer&amp;label=Profile%20views&amp;color=22C55E&amp;style=flat-square" alt="Profile views" /></p>
 
 <p align="center"><img src="./assets/divider.svg" alt="" width="100%" /></p>
 
@@ -210,18 +149,8 @@ Each one is a notebook with its outputs saved, and says what it cannot show.
 
 ### 💬 Let's build something real
 
-I'm open to **collaboration, founding-team conversations, and select client work.**
-If you're shipping something that matters — or need someone who does — **reach out.**
+I'm open to **collaboration, founding-team conversations and select client work.** [Email me](mailto:peter@spideylabs.tech).
 
-<p align="center">
-  <a href="https://www.peterkibet.co.ke"><img src="./assets/link-website.svg" alt="Website: peterkibet.co.ke" width="48%" /></a>
-  <a href="mailto:peter@spideylabs.tech"><img src="./assets/link-email.svg" alt="Email" width="48%" /></a>
-</p>
-
-<br/>
-
-*"Technology is the canvas, code is the brush — but shipping is the masterpiece."*
-
-**Thanks for stopping by. Now go build something. 🕷️**
+*Don't just plan it, ship it.* 🕷️
 
 </div>
